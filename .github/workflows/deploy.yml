@@ -33,10 +33,10 @@ jobs:
 
     - name: Build and push Docker image api
       run: |
-        docker build -t ${{ env.PROJECT_ID }} -f src/Dockerfile src
+        docker build -t ${{ env.IMAGE_NAME_API }} -f src/Dockerfile src
         docker build -t ${{ env.IMAGE_NAME_API }} -f src/Dockerfile src
         docker push ${{ env.IMAGE_NAME_API }}
-        docker push ${{ env.PROJECT_ID }}
+        docker push ${{ env.IMAGE_NAME_API }}
 
     - name: Deploy to GKE
       run: |
