@@ -19,7 +19,7 @@ jobs:
     - name: Authenticate with Google Cloud
       uses: google-github-actions/auth@v3
       with:
-        credentials_json: GCP_SA_KEY
+        credentials_json: $GCP_SA_KEY
     - uses: "google-github-actions/setup-gcloud@v3"
       with:
         install_components: "gke-gcloud-auth-plugin"
