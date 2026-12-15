@@ -6,9 +6,9 @@ on:
       - main
 
 env:
-  PROJECT_ID: variables.GCP_PROJECT_ID
-  GKE_CLUSTER: variables.GKE_CLUSTER
-  GKE_ZONE: variables.GKE_ZONE
+  PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+  GKE_CLUSTER: ${{ vars.GKE_CLUSTER }}
+  GKE_ZONE: ${{ vars.GKE_ZONE }}
   IMAGE_NAME_API: api-gw
 jobs:
   deploy:
