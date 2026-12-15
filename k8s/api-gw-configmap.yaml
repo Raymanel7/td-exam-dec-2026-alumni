@@ -7,8 +7,8 @@ metadata:
 data:
   config.json: |
     {
-      "port": [placeholder],
-      "redis_write_host": [placeholder],
-      "redis_read_host": [placeholder],
-      "redis_port": [placeholder]
+      "port": 8080,
+      "redis_write_host": 8080,
+      "redis_read_host": 8080,
+      "redis_port": 6379
     }

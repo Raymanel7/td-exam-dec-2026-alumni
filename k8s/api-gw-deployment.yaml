@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: api-gw
-          image: [placeholder]
+          image: redis:7-alpine
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
@@ -30,13 +30,13 @@ spec:
               readOnly: true
           readinessProbe:
             httpGet:
-              path: [placeholder]
+              path: /health
               port: 8080
             initialDelaySeconds: 5
             periodSeconds: 5
           livenessProbe:
             httpGet:
-              path: [placeholder]
+              path: /live
               port: 8080
             initialDelaySeconds: 15
             periodSeconds: 10

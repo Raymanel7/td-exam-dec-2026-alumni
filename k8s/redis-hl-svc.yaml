@@ -5,10 +5,10 @@ metadata:
   labels:
     app: redis
 spec:
-  clusterIP: [placeholder]
+  clusterIP: 6379
   selector:
     app: redis
   ports:
     - name: redis
-      port: [placeholder]
-      targetPort: [placeholder]
+      port: 6379
+      targetPort: 8080
