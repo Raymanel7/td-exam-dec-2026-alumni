@@ -8,7 +8,7 @@ on:
 env:
   PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
   GKE_CLUSTER: ${{ vars.GKE_CLUSTER }}
-  GKE_ZONE: europe-west4-a
+  GKE_ZONE: ${{ vars.GKE_ZONE }}
   IMAGE_NAME_API: api-gw
 jobs:
   deploy:
@@ -26,17 +26,17 @@ jobs:
     - name: Get GKE credentials
       env:
         CLOUDSDK_CONTAINER_USE_APPLICATION_DEFAULT_CREDENTIALS: true
-      run: gcloud container clusters get-credentials GKE_CLUSTER --zone GKE_ZONE
+      run: gcloud container clusters get-credentials ${{ env.GKE_CLUSTER }} --zone ${{ env.GKE_ZONE }}
 
     - name: Configure Docker
       run: gcloud auth configure-docker gcr.io
 
     - name: Build and push Docker image api
       run: |
-        docker build -t PROJECT_ID -f src/Dockerfile src
-        docker build -t IMAGE_NAME_API -f src/Dockerfile src
-        docker push PROJECT_ID
-        docker push IMAGE_NAME_API
+        docker build -t ${{ env.PROJECT_ID }} -f src/Dockerfile src
+        docker build -t ${{ env.IMAGE_NAME_API }} -f src/Dockerfile src
+        docker push ${{ env.PROJECT_ID }}
+        docker push ${{ env.IMAGE_NAME_API }}
 
     - name: Deploy to GKE
       run: |
