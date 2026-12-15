@@ -8,7 +8,7 @@ on:
 env:
   PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
   GKE_CLUSTER: ${{ vars.GKE_CLUSTER }}
-  GKE_ZONE: ${{ vars.GKE_ZONE }}
+  GKE_ZONE: europe-west4-a
   IMAGE_NAME_API: api-gw
 jobs:
   deploy:
