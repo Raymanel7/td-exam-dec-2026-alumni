@@ -30,7 +30,7 @@ jobs:
 
     - name: Configure Docker
       run: gcloud auth configure-docker gcr.io
-
+      
     - name: Build and push Docker image api
       run: |
         docker build -t PROJECT_ID -f src/Dockerfile src

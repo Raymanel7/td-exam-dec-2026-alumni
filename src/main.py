@@ -303,3 +303,5 @@ async def delete_note(note_id: str, response: Response):
 if __name__ == '__main__':
     print(f"[READY] api-gw listening on port {PORT}")
     uvicorn.run(app, host='0.0.0.0', port=PORT, access_log=False)
+
+#3
