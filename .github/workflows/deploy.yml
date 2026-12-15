@@ -9,7 +9,7 @@ env:
   PROJECT_ID: GCP_PROJECT_ID
   GKE_CLUSTER: GKE_CLUSTER
   GKE_ZONE: GKE_ZONE
-  IMAGE_NAME_API: redis:7-alpine
+  IMAGE_NAME_API: api-gw
 jobs:
   deploy:
     runs-on: ubuntu-latest
